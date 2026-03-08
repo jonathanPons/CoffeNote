@@ -1,0 +1,140 @@
+# ☕ Terroir — Coffee Journal
+
+Application web mobile-first de notation et découverte de cafés.
+Inspirée de Vivino, entièrement dédiée à l'univers du café.
+
+---
+
+## 🚀 Déployer en 10 minutes (Vercel — GRATUIT)
+
+### Ce dont vous avez besoin
+- Un compte **GitHub** (gratuit) → https://github.com
+- Un compte **Vercel** (gratuit) → https://vercel.com
+
+---
+
+### Étape 1 — Mettre le code sur GitHub
+
+**Option A : Interface web GitHub (la plus simple)**
+
+1. Allez sur https://github.com → cliquez **"New repository"**
+2. Nommez-le `terroir-coffee` → cliquez **"Create repository"**
+3. Cliquez **"uploading an existing file"**
+4. Glissez-déposez **tout le dossier `terroir`** dans la fenêtre
+5. Cliquez **"Commit changes"**
+
+**Option B : Terminal (si Git est installé)**
+
+```bash
+# Dans le dossier terroir :
+git init
+git add .
+git commit -m "Initial commit - Terroir Coffee Journal"
+git branch -M main
+git remote add origin https://github.com/VOTRE_USERNAME/terroir-coffee.git
+git push -u origin main
+```
+
+---
+
+### Étape 2 — Déployer sur Vercel
+
+1. Allez sur https://vercel.com → **"Sign Up"** avec votre compte GitHub
+2. Cliquez **"New Project"**
+3. Trouvez `terroir-coffee` dans la liste → cliquez **"Import"**
+4. Vercel détecte automatiquement que c'est un projet React ✅
+5. Ne changez rien → cliquez **"Deploy"**
+6. ⏳ Attendez ~2 minutes
+7. 🎉 Votre app est en ligne sur `https://terroir-coffee.vercel.app`
+
+---
+
+### Étape 3 — Mettre à jour l'app plus tard
+
+Chaque fois que vous modifiez du code et le poussez sur GitHub,
+Vercel redéploie automatiquement en quelques secondes. ✨
+
+---
+
+## 🛠️ Développer en local
+
+```bash
+# 1. Installer les dépendances
+npm install
+
+# 2. Lancer le serveur de développement
+npm start
+
+# 3. Ouvrir http://localhost:3000 dans votre navigateur
+```
+
+---
+
+## 📁 Structure du projet
+
+```
+terroir/
+├── public/
+│   └── index.html          ← Page HTML principale
+├── src/
+│   ├── index.js            ← Point d'entrée React
+│   ├── App.jsx             ← Composant racine + navigation
+│   ├── data/
+│   │   └── constants.js    ← Toutes les données & constantes
+│   ├── hooks/
+│   │   └── useCoffees.js   ← Logique métier + localStorage
+│   └── components/
+│       ├── UI.jsx           ← Composants réutilisables
+│       ├── DiscoverView.jsx ← Vue principale + recherche + filtres
+│       ├── LibraryView.jsx  ← Bibliothèque personnelle
+│       ├── RankingsView.jsx ← Classements (cafés, origines, torréfacteurs)
+│       ├── ProfileView.jsx  ← Profil + stats + badges
+│       ├── CoffeeDetail.jsx ← Fiche détaillée d'un café
+│       └── AddCoffeeModal.jsx ← Formulaire 3 étapes
+└── package.json
+```
+
+---
+
+## ✨ Fonctionnalités
+
+### Déjà incluses
+- ✅ Liste de cafés avec recherche et filtres (méthode, torréfaction, date/note)
+- ✅ Fiche détaillée : profil sensoriel, arômes, expérience, notes
+- ✅ Ajout d'un café en 3 étapes (infos produit → dégustation → notation)
+- ✅ Système de favoris
+- ✅ Bibliothèque personnelle avec statistiques
+- ✅ Classements par note, origine, torréfacteur, méthode
+- ✅ Profil avec niveaux, badges, progression
+- ✅ Persistence locale (les données restent entre les sessions)
+- ✅ Design mobile-first, scandinave, chaleureux
+
+### Pour aller plus loin
+- [ ] Base de données partagée (Supabase — gratuit)
+- [ ] Authentification utilisateurs
+- [ ] OCR réel pour scanner les étiquettes
+- [ ] Mode PWA (installer sur téléphone comme une app native)
+- [ ] Export PDF de la collection
+
+---
+
+## 🎨 Personnalisation facile
+
+| Fichier | Ce que vous pouvez changer |
+|---------|---------------------------|
+| `src/data/constants.js` | Cafés exemples, arômes, méthodes, origines |
+| `src/App.jsx` | Couleurs principales (`#2C1A0E`, `#C07A3A`) |
+| `public/index.html` | Titre de l'onglet, description SEO |
+
+---
+
+## 📱 Installer sur iPhone / Android
+
+Une fois déployée sur Vercel :
+1. Ouvrez l'URL dans Safari (iPhone) ou Chrome (Android)
+2. Appuyez sur **Partager** → **Sur l'écran d'accueil**
+3. L'app s'installe comme une app native 🎉
+
+---
+
+Fait avec ☕ & ❤️

@@ -1,0 +1,188 @@
+// ─────────────────────────────────────────────
+//  DONNÉES INITIALES & CONSTANTES
+// ─────────────────────────────────────────────
+
+export const INITIAL_COFFEES = [
+  {
+    id: 1,
+    name: "Yirgacheffe Natural",
+    roaster: "Gardelli",
+    origin: "Ethiopia",
+    region: "Yirgacheffe",
+    farm: "Worka Cooperative",
+    variety: "Heirloom",
+    altitude: "1900–2200m",
+    process: "naturel",
+    roast: "clair",
+    roastDate: "2024-01-28",
+    method: "V60",
+    score: 9.2,
+    avgScore: 8.9,
+    aromas: ["fruité", "floral", "agrumes", "fruits rouges"],
+    sensory: { arome: 9.5, acidite: 9.0, corps: 7.0, amertume: 5.0, equilibre: 8.8, complexite: 9.2, longueur: 8.5 },
+    experience: { fraicheur: 9, douceur: 8, intensite: 7, qualitePrix: 8, packaging: 9, envieRacheter: 10 },
+    notes: "Incroyable complexité florale. Notes intenses de jasmin et de framboise fraîche. Finale longue et juteuse.",
+    favorite: true,
+    date: "2024-02-10",
+  },
+  {
+    id: 2,
+    name: "La Palma El Tucán",
+    roaster: "Onyx Coffee Lab",
+    origin: "Colombia",
+    region: "Cundinamarca",
+    farm: "La Palma y El Tucán",
+    variety: "Gesha",
+    altitude: "1850m",
+    process: "lavé",
+    roast: "clair",
+    roastDate: "2024-02-01",
+    method: "filtre",
+    score: 9.5,
+    avgScore: 9.1,
+    aromas: ["floral", "agrumes", "vanille", "fruité"],
+    sensory: { arome: 9.8, acidite: 8.5, corps: 7.5, amertume: 4.0, equilibre: 9.5, complexite: 9.8, longueur: 9.2 },
+    experience: { fraicheur: 10, douceur: 9, intensite: 7, qualitePrix: 7, packaging: 10, envieRacheter: 10 },
+    notes: "Transparence remarquable. Fleurs blanches, pêche blanche, zeste de bergamote. Un café d'exception.",
+    favorite: true,
+    date: "2024-02-05",
+  },
+  {
+    id: 3,
+    name: "Espresso Blend No.1",
+    roaster: "Tim Wendelboe",
+    origin: "Brazil",
+    region: "Minas Gerais",
+    farm: "Fazenda Santa Inês",
+    variety: "Bourbon Amarelo",
+    altitude: "1200m",
+    process: "naturel",
+    roast: "medium",
+    roastDate: "2024-01-20",
+    method: "espresso",
+    score: 8.7,
+    avgScore: 8.5,
+    aromas: ["chocolat", "noisette", "caramel"],
+    sensory: { arome: 8.5, acidite: 6.0, corps: 9.0, amertume: 7.0, equilibre: 8.8, complexite: 7.5, longueur: 8.0 },
+    experience: { fraicheur: 8, douceur: 9, intensite: 9, qualitePrix: 9, packaging: 8, envieRacheter: 9 },
+    notes: "Équilibre parfait pour l'espresso. Chocolat au lait, noisette grillée, caramel doux. Très plaisant.",
+    favorite: false,
+    date: "2024-01-28",
+  },
+  {
+    id: 4,
+    name: "Huila Washed",
+    roaster: "Fuglen Coffee",
+    origin: "Colombia",
+    region: "Huila",
+    farm: "Varios Productores",
+    variety: "Caturra",
+    altitude: "1700m",
+    process: "lavé",
+    roast: "clair",
+    roastDate: "2024-01-10",
+    method: "Aeropress",
+    score: 8.4,
+    avgScore: 8.2,
+    aromas: ["agrumes", "fruité", "floral"],
+    sensory: { arome: 8.0, acidite: 9.0, corps: 6.5, amertume: 5.0, equilibre: 8.0, complexite: 7.8, longueur: 7.5 },
+    experience: { fraicheur: 8, douceur: 7, intensite: 8, qualitePrix: 8, packaging: 7, envieRacheter: 8 },
+    notes: "Acidité vive et propre. Citron vert, pomme verte, touche florale en fin. Rafraîchissant.",
+    favorite: false,
+    date: "2024-01-15",
+  },
+  {
+    id: 5,
+    name: "Kenya Kiambu AA",
+    roaster: "Square Mile",
+    origin: "Kenya",
+    region: "Kiambu",
+    farm: "Gachatha FCS",
+    variety: "SL28 / SL34",
+    altitude: "1650m",
+    process: "lavé",
+    roast: "clair",
+    roastDate: "2024-02-05",
+    method: "French Press",
+    score: 8.8,
+    avgScore: 8.6,
+    aromas: ["fruits rouges", "agrumes", "épicé"],
+    sensory: { arome: 9.0, acidite: 9.5, corps: 8.0, amertume: 6.0, equilibre: 8.5, complexite: 8.8, longueur: 8.5 },
+    experience: { fraicheur: 9, douceur: 7, intensite: 9, qualitePrix: 8, packaging: 9, envieRacheter: 9 },
+    notes: "Classique Kenya. Tomate cerise, cassis, acidité vibrante. Très expressif.",
+    favorite: true,
+    date: "2024-02-08",
+  },
+];
+
+export const AROMA_OPTIONS = [
+  "chocolat", "fruité", "floral", "épicé", "noisette",
+  "caramel", "agrumes", "fruits rouges", "vanille",
+  "tabac", "céréales", "boisé", "miel", "thé",
+];
+
+export const AROMA_COLORS = {
+  "chocolat":     "#6B3A2A",
+  "fruité":       "#C94B2C",
+  "floral":       "#C8799E",
+  "épicé":        "#8B5E3C",
+  "noisette":     "#9B7653",
+  "caramel":      "#C0853B",
+  "agrumes":      "#E8A838",
+  "fruits rouges":"#CC3B4A",
+  "vanille":      "#D4A663",
+  "tabac":        "#7D5B3E",
+  "céréales":     "#B8A87C",
+  "boisé":        "#5C4A32",
+  "miel":         "#D4A200",
+  "thé":          "#7A9E7E",
+};
+
+export const METHOD_OPTIONS = [
+  "espresso", "filtre", "V60", "French Press",
+  "Aeropress", "moka", "Chemex", "cold brew", "cappuccino",
+];
+
+export const PROCESS_OPTIONS = ["lavé", "naturel", "honey"];
+export const ROAST_OPTIONS   = ["clair", "medium", "foncé"];
+export const VARIETY_OPTIONS = ["Arabica", "Robusta", "Liberica", "Bourbon", "Caturra", "Gesha", "Typica", "SL28", "Heirloom", "Wush Wush"];
+
+export const ORIGIN_EMOJIS = {
+  "Ethiopia":   "🇪🇹",
+  "Colombia":   "🇨🇴",
+  "Brazil":     "🇧🇷",
+  "Guatemala":  "🇬🇹",
+  "Kenya":      "🇰🇪",
+  "Yemen":      "🇾🇪",
+  "Peru":       "🇵🇪",
+  "Honduras":   "🇭🇳",
+  "Costa Rica": "🇨🇷",
+  "Panama":     "🇵🇦",
+  "Indonesia":  "🇮🇩",
+  "Rwanda":     "🇷🇼",
+};
+
+export const SENSORY_LABELS = {
+  arome:      "Arôme",
+  acidite:    "Acidité",
+  corps:      "Corps",
+  amertume:   "Amertume",
+  equilibre:  "Équilibre",
+  complexite: "Complexité",
+  longueur:   "Longueur",
+};
+
+export const EXPERIENCE_LABELS = {
+  fraicheur:     "Fraîcheur",
+  douceur:       "Douceur",
+  intensite:     "Intensité",
+  qualitePrix:   "Qualité / Prix",
+  packaging:     "Packaging",
+  envieRacheter: "Envie de racheter",
+};
+
+export const ROAST_GRADIENT = {
+  clair:  "linear-gradient(135deg, #D4A96A, #E8C48A)",
+  medium: "linear-gradient(135deg, #8B5E3C, #B07A50)",
+  foncé:  "linear-gradient(135deg, #3D2412, #6B3A2A)",
+};

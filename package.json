@@ -1,0 +1,142 @@
+import { useState } from "react";
+import { useCoffees } from "./hooks/useCoffees";
+import DiscoverView   from "./components/DiscoverView";
+import LibraryView    from "./components/LibraryView";
+import RankingsView   from "./components/RankingsView";
+import ProfileView    from "./components/ProfileView";
+import CoffeeDetail   from "./components/CoffeeDetail";
+import AddCoffeeModal from "./components/AddCoffeeModal";
+
+// ─────────────────────────────────────────────
+//  APP ROOT — navigation + layout global
+// ─────────────────────────────────────────────
+
+const TABS = [
+  { id: "discover",  label: "Découvrir", icon: "🔍" },
+  { id: "library",   label: "Cave",      icon: "📚" },
+  { id: "rankings",  label: "Top",       icon: "🏆" },
+  { id: "profile",   label: "Profil",    icon: "👤" },
+];
+
+export default function App() {
+  const [activeTab,      setActiveTab]      = useState("discover");
+  const [selectedCoffee, setSelectedCoffee] = useState(null);
+  const [showAddModal,   setShowAddModal]   = useState(false);
+
+  const { coffees, addCoffee, toggleFavorite, stats } = useCoffees();
+
+  return (
+    <div style={{
+      fontFamily: "'Playfair Display', serif",
+      background: "#F5F0E8",
+      minHeight: "100vh",
+      maxWidth: 480,
+      margin: "0 auto",
+      position: "relative",
+      overflow: "hidden",
+    }}>
+      <style>{`
+        @keyframes slideUp  { from { transform: translateY(20px); opacity: 0 } to { transform: translateY(0); opacity: 1 } }
+        @keyframes fadeIn   { from { opacity: 0 } to { opacity: 1 } }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+      `}</style>
+
+      {/* ── TopBar ── */}
+      <header style={{
+        background: "#2C1A0E",
+        padding: "16px 20px 0",
+        position: "sticky", top: 0, zIndex: 100,
+      }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 14 }}>
+          {/* Logo */}
+          <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{
+              width: 38, height: 38, borderRadius: "50%",
+              background: "linear-gradient(135deg, #C07A3A, #8B4513)",
+              display: "flex", alignItems: "center", justifyContent: "center",
+              fontSize: 20,
+            }}>
+              ☕
+            </div>
+            <div>
+              <div style={{ color: "#F5F0E8", fontSize: 22, fontWeight: 700, lineHeight: 1, fontFamily: "'Playfair Display', serif" }}>
+                Terroir
+              </div>
+              <div style={{ color: "#A0856A", fontSize: 10, letterSpacing: "0.14em", textTransform: "uppercase", fontFamily: "'DM Sans', sans-serif" }}>
+                Coffee Journal
+              </div>
+            </div>
+          </div>
+
+          {/* Bouton ajouter */}
+          <button
+            onClick={() => setShowAddModal(true)}
+            style={{
+              background: "linear-gradient(135deg, #C07A3A, #8B4513)",
+              color: "white", border: "none", borderRadius: 22,
+              padding: "9px 18px", fontFamily: "'DM Sans', sans-serif",
+              fontSize: 13, fontWeight: 600, cursor: "pointer",
+              display: "flex", alignItems: "center", gap: 6,
+              boxShadow: "0 4px 14px rgba(192,122,58,0.4)",
+              transition: "opacity 0.2s",
+            }}
+            onMouseEnter={e => e.currentTarget.style.opacity = "0.9"}
+            onMouseLeave={e => e.currentTarget.style.opacity = "1"}
+          >
+            + Ajouter
+          </button>
+        </div>
+
+        {/* Navigation */}
+        <nav style={{ display: "flex", borderBottom: "1px solid #3D2412" }}>
+          {TABS.map(tab => (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              style={{
+                flex: 1, background: "none", border: "none",
+                color: activeTab === tab.id ? "#C07A3A" : "#7A5A42",
+                fontSize: 11, padding: "10px 4px",
+                cursor: "pointer", fontWeight: activeTab === tab.id ? 600 : 400,
+                borderBottom: activeTab === tab.id ? "2px solid #C07A3A" : "2px solid transparent",
+                transition: "all 0.2s",
+                fontFamily: "'DM Sans', sans-serif",
+                letterSpacing: "0.02em",
+                display: "flex", flexDirection: "column", alignItems: "center", gap: 2,
+              }}
+            >
+              <span style={{ fontSize: 16 }}>{tab.icon}</span>
+              {tab.label}
+            </button>
+          ))}
+        </nav>
+      </header>
+
+      {/* ── Contenu principal ── */}
+      <main style={{ paddingBottom: 24, minHeight: "calc(100vh - 120px)" }}>
+        <div style={{ animation: "slideUp 0.3s ease" }} key={activeTab}>
+          {activeTab === "discover"  && <DiscoverView  coffees={coffees} onSelect={setSelectedCoffee} onToggleFav={toggleFavorite} />}
+          {activeTab === "library"   && <LibraryView   coffees={coffees} stats={stats} onSelect={setSelectedCoffee} onToggleFav={toggleFavorite} />}
+          {activeTab === "rankings"  && <RankingsView  coffees={coffees} onSelect={setSelectedCoffee} />}
+          {activeTab === "profile"   && <ProfileView   coffees={coffees} stats={stats} />}
+        </div>
+      </main>
+
+      {/* ── Modals ── */}
+      {selectedCoffee && (
+        <CoffeeDetail
+          coffee={selectedCoffee}
+          onClose={() => setSelectedCoffee(null)}
+          onToggleFav={(id) => { toggleFavorite(id); setSelectedCoffee(prev => ({ ...prev, favorite: !prev.favorite })); }}
+        />
+      )}
+
+      {showAddModal && (
+        <AddCoffeeModal
+          onClose={() => setShowAddModal(false)}
+          onAdd={(coffee) => { addCoffee(coffee); setShowAddModal(false); }}
+        />
+      )}
+    </div>
+  );
+}
